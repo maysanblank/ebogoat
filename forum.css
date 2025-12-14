@@ -1,0 +1,342 @@
+/* --- MODERN FORUM STYLES (forum.css) --- */
+
+:root {
+    --primary-color: #000000;
+    --accent-color: #FF4500;
+    --bg-color: #F4F4F4;
+    --sidebar-width: 280px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header Overrides */
+header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    color: #000;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+}
+
+.nav-links a {
+    color: #000;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-color);
+}
+
+/* Layout Container */
+.forum-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Styles --- */
+.forum-sidebar {
+    width: var(--sidebar-width);
+    background-color: #fff;
+    border-right: 1px solid #eee;
+    padding: 40px 30px;
+    position: sticky;
+    top: 80px; /* Below header */
+    height: calc(100vh - 80px);
+}
+
+.sidebar-header {
+    margin-bottom: 40px;
+}
+
+.sidebar-header h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.sidebar-header p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.channel-group h3, .trending-tags h3 {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.channel-group ul {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.channel-link {
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #444;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.channel-link:hover {
+    color: #000;
+    padding-left: 5px;
+}
+
+.channel-link.active {
+    color: var(--accent-color);
+}
+
+/* Tags */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    background: #f0f0f0;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #666;
+}
+
+/* --- Main Feed Styles --- */
+.forum-feed {
+    flex: 1;
+    padding: 60px 80px;
+}
+
+/* Pinned Post */
+.pinned-section {
+    margin-bottom: 60px;
+}
+
+.pin-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.pinned-card {
+    background: #000;
+    color: #fff;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative corner */
+.pinned-card::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 60px;
+    height: 60px;
+    background: var(--accent-color);
+    transform: rotate(45deg);
+}
+
+.pinned-content h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.pinned-content p {
+    color: #ccc;
+    max-width: 600px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.meta {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+}
+
+.meta .author { color: #fff; margin-right: 15px; }
+
+/* Discussion List */
+.list-header {
+    font-size: 2rem;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #000;
+}
+
+.discussion-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.discussion-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.card-body {
+    padding: 30px;
+}
+
+.card-meta-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+}
+
+.topic {
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.time { color: #999; }
+
+.discussion-card h3 {
+    font-family: 'Inter', sans-serif; /* Clean sans for readability */
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.discussion-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.avatar-circle {
+    width: 25px;
+    height: 25px;
+    background: var(--accent-color);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    margin-right: 10px;
+}
+
+.verified-tick {
+    color: #00bcd4; /* Keep a tiny bit of blue for verified */
+    margin-left: 5px;
+    font-size: 0.8rem;
+}
+
+.stats {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.stats span { margin-left: 15px; }
+
+/* Footer (Match others) */
+footer {
+    background: #fff;
+    color: #000;
+    padding: 40px 0;
+    border-top: 1px solid #eee;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    font-family: 'Archivo', sans-serif;
+}
+
+.socials a {
+    color: #000;
+    font-weight: bold;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+    .forum-container {
+        flex-direction: column;
+    }
+
+    .forum-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .forum-feed {
+        padding: 40px 20px;
+    }
+    
+    .channel-group ul {
+        display: flex;
+        overflow-x: auto;
+        gap: 20px;
+        padding-bottom: 10px;
+    }
+    
+    .channel-link {
+        white-space: nowrap;
+    }
+}

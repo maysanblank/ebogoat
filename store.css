@@ -1,0 +1,384 @@
+/* --- MODERN STORE STYLES (store.css) --- */
+
+:root {
+    --primary-color: #000000;
+    --accent-color: #FF4500; /* Safety Orange */
+    --bg-color: #F4F4F4;
+    --text-grey: #666;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header Overrides */
+header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    position: relative;
+}
+
+.logo {
+    color: #000;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+}
+
+.nav-links a {
+    color: #000;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-color);
+}
+
+/* --- Hero Section (App) --- */
+.store-hero {
+    display: flex;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    overflow: hidden;
+    min-height: 80vh;
+}
+
+.hero-text {
+    flex: 1;
+    padding: 100px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #eee;
+}
+
+.eyebrow {
+    color: var(--accent-color);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 5rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+}
+
+.hero-text p {
+    color: var(--text-grey);
+    max-width: 450px;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Custom App Buttons */
+.app-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.app-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    min-width: 180px;
+}
+
+.app-btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.btn-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.tiny { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; }
+.bold { font-weight: 700; font-size: 1.1rem; font-family: 'Inter', sans-serif; }
+
+/* Visual Side (Phone) */
+.hero-visual {
+    flex: 1;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Minimalist CSS Phone */
+.phone-frame {
+    width: 300px;
+    height: 600px;
+    background: #000;
+    border-radius: 40px;
+    padding: 15px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    border: 5px solid #333;
+}
+
+.phone-screen {
+    background: #fff;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    position: relative;
+}
+
+/* Screen Internal UI Mockup */
+.screen-header {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+}
+
+.screen-card {
+    background: #f0f0f0;
+    height: 150px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.screen-card.short { height: 80px; }
+
+.screen-btn {
+    margin-top: auto;
+    background: var(--accent-color);
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- Retailers Section --- */
+.retailers-section {
+    padding: 100px 20px;
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+}
+
+.separator {
+    width: 60px;
+    height: 5px;
+    background-color: var(--accent-color);
+    margin-top: 15px;
+}
+
+.retailer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; /* Gap for border effect */
+    background-color: #ddd; /* Creates borders */
+    border: 1px solid #ddd;
+}
+
+.retailer-card {
+    background: #fff;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: background 0.3s;
+}
+
+.retailer-card:hover {
+    background: #fafafa;
+}
+
+.retailer-card.highlight {
+    background: #000;
+    color: #fff;
+}
+
+.retailer-card.highlight .r-name { color: #fff; }
+.retailer-card.highlight .r-region { color: #888; }
+.retailer-card.highlight .r-link { color: var(--accent-color); }
+
+.r-name {
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.r-region {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.r-link {
+    margin-top: auto;
+    text-decoration: none;
+    color: #000;
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+}
+
+.r-link:hover {
+    background: var(--accent-color);
+    color: #fff;
+    padding: 5px 10px;
+    border-color: transparent;
+}
+
+/* --- Locator Section --- */
+.locator-section {
+    background: #000;
+    color: #fff;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.locator-content h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.locator-content p {
+    color: #888;
+    margin-bottom: 40px;
+}
+
+.search-wrap {
+    display: flex;
+    justify-content: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-wrap input {
+    flex: 1;
+    padding: 20px;
+    border: none;
+    border-radius: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    outline: none;
+}
+
+.search-wrap button {
+    padding: 20px 40px;
+    background: var(--accent-color);
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.search-wrap button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Footer (Match Home) */
+footer {
+    background: #fff;
+    color: #000;
+    padding: 40px 0;
+    border-top: 1px solid #eee;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    font-family: 'Archivo', sans-serif;
+}
+
+.socials a {
+    color: #000;
+    font-weight: bold;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+    .store-hero {
+        flex-direction: column;
+    }
+    
+    .hero-text {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding: 60px 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 3.5rem;
+    }
+    
+    .hero-visual {
+        padding: 60px 0;
+    }
+
+    .retailer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-wrap {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-wrap button {
+        width: 100%;
+    }
+}

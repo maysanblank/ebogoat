@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCI - Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">JCI.</div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburgerBtn">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="contact-split">
+        
+        <div class="contact-context">
+            <div class="context-inner">
+                <span class="eyebrow">SUPPORT & INQUIRIES</span>
+                <h1>CONNECT.</h1>
+                <p class="lead">Ready to elevate your aerial capabilities? Our team is standing by for technical support, enterprise sales, and partnership opportunities.</p>
+
+                <div class="info-grid">
+                    <div class="info-block">
+                        <h3>HQ</h3>
+                        <p>123 Innovation Dr.<br>Tech City, CA 90210</p>
+                    </div>
+                    <div class="info-block">
+                        <h3>EMAIL</h3>
+                        <p>support@jci-drones.com</p>
+                    </div>
+                    <div class="info-block">
+                        <h3>PHONE</h3>
+                        <p>+1 (800) 555-0199</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-area">
+            <form id="contactForm">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullname">FULL NAME</label>
+                        <input type="text" id="fullname" placeholder="Enter your name">
+                        <small class="error-msg" id="error-name"></small>
+                    </div>
+                </div>
+
+                <div class="form-row split">
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email" placeholder="name@company.com">
+                        <small class="error-msg" id="error-email"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">PHONE</label>
+                        <input type="text" id="phone" placeholder="+1 (555) 000-0000">
+                        <small class="error-msg" id="error-phone"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="topic">SUBJECT</label>
+                        <div class="select-wrapper">
+                            <select id="topic">
+                                <option value="">Select a topic...</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="sales">Sales & Enterprise</option>
+                                <option value="partnership">Media & Partnership</option>
+                            </select>
+                        </div>
+                        <small class="error-msg" id="error-topic"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="message">MESSAGE</label>
+                        <textarea id="message" rows="4" placeholder="How can we help you?"></textarea>
+                        <small class="error-msg" id="error-message"></small>
+                    </div>
+                </div>
+
+                <div class="form-row checkbox-row">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">I have read and agree to the <a href="#">Terms of Service</a> & Data Policy.</label>
+                    <small class="error-msg" id="error-terms"></small>
+                </div>
+
+                <button type="submit" class="btn-submit">TRANSMIT REQUEST</button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">JCI.</div>
+            <p>&copy; 2025 JCI Technology.</p>
+            <div class="socials">
+                <a href="#">IG</a>
+                <a href="#">TW</a>
+                <a href="#">YT</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="contact-validation.js"></script>
+</body>
+</html>

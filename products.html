@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCI - The Fleet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archiv:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">JCI.</div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburgerBtn">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header container">
+        <h1>THE FLEET.</h1>
+        <div class="filter-strip">
+            <button class="filter-link active">All Models</button>
+            <button class="filter-link">Cinematography</button>
+            <button class="filter-link">Industrial</button>
+            <button class="filter-link">Sport</button>
+        </div>
+    </section>
+
+    <section class="flagship-section">
+        <div class="flagship-container">
+            <div class="flagship-info">
+                <span class="label">FLAGSHIP SERIES</span>
+                <h2>SKYVISION X7</h2>
+                <div class="specs">
+                    <div><span>8K</span>RES</div>
+                    <div><span>45</span>MIN</div>
+                    <div><span>50</span>MPH</div>
+                </div>
+                <p>The new gold standard. Omnidirectional sensing and cinema-grade stabilization.</p>
+                <button onclick="window.location.href='store.html'" class="btn-primary">Purchase Kit</button>
+            </div>
+            <div class="flagship-image">
+                <div class="img-wrap" style="background-image: url('/images/DRON1.jpg');"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products container">
+        
+        <div class="product-card">
+            <div class="card-image" style="background-image: url('/images/drone2.avif');"></div>
+            <div class="card-details">
+                <div class="card-header">
+                    <h3>Falcon Eye</h3>
+                    <span class="price">$2,499</span>
+                </div>
+                <p class="category">Search & Rescue</p>
+                <p class="desc">Equipped with thermal imaging and night vision for critical missions.</p>
+                <button onclick="window.location.href='store.html'" class="btn-text">Shop Now &rarr;</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-image" style="background-image: url('/images/drone3.avif');"></div>
+            <div class="card-details">
+                <div class="card-header">
+                    <h3>Speedster Z</h3>
+                    <span class="price">$899</span>
+                </div>
+                <p class="category">Racing / FPV</p>
+                <p class="desc">High-speed FPV drone. 0-100km/h in 2 seconds.</p>
+                <button onclick="window.location.href='store.html'" class="btn-text">Shop Now &rarr;</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-image" style="background-image: url('/images/drone4.avif');"></div>
+            <div class="card-details">
+                <div class="card-header">
+                    <h3>TravelAir Mini</h3>
+                    <span class="price">$499</span>
+                </div>
+                <p class="category">Lifestyle</p>
+                <p class="desc">Pocket-sized 4K drone. Perfect for vloggers and travelers.</p>
+                <button onclick="window.location.href='store.html'" class="btn-text">Shop Now &rarr;</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-image" style="background-image: url('/images/drone5.avif');"></div>
+            <div class="card-details">
+                <div class="card-header">
+                    <h3>AgriSpray Pro</h3>
+                    <span class="price">$5,200</span>
+                </div>
+                <p class="category">Industrial</p>
+                <p class="desc">Heavy-lifting drone designed for agricultural spraying and monitoring.</p>
+                <button onclick="window.location.href='store.html'" class="btn-text">Shop Now &rarr;</button>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">JCI.</div>
+            <p>&copy; 2025 JCI Technology.</p>
+            <div class="socials">
+                <a href="#">IG</a>
+                <a href="#">TW</a>
+                <a href="#">YT</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

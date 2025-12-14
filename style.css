@@ -1,0 +1,557 @@
+/* =========================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary-color: #000000;
+    --accent-color: #FF4500; /* Safety Orange */
+    --bg-color: #F4F4F4;
+    --card-bg: #FFFFFF;
+    --text-grey: #666;
+    --border-color: #eee;
+    --font-heading: 'Archivo', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. SHARED HEADER & NAVIGATION
+   ========================================= */
+header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    position: relative;
+    z-index: 1000;
+}
+
+/* Header Container */
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #000;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: -1px;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #000;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-color);
+}
+
+/* Active Indicator */
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+/* Mobile Hamburger */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hamburger .line {
+    width: 25px;
+    height: 3px;
+    background-color: #000;
+}
+
+/* =========================================
+   3. SHARED FOOTER
+   ========================================= */
+footer {
+    background: #fff;
+    color: #000;
+    padding: 40px 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+}
+
+.socials a {
+    color: #000;
+    font-weight: bold;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.socials a:hover { color: var(--accent-color); }
+
+
+/* =========================================
+   4. HOME PAGE STYLES (index.html)
+   ========================================= */
+/* Home Hero */
+.hero {
+    min-height: 90vh; /* Changed to min-height for safety */
+    display: flex;
+    background: #fff;
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+    padding: 100px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--accent-color);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: var(--text-grey);
+    max-width: 400px;
+    margin-bottom: 40px;
+}
+
+.hero-actions { display: flex; gap: 20px; }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 15px 40px;
+    border: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    padding: 15px 40px;
+    border: 1px solid #000;
+    color: #000;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover { background: #000; color: #fff; }
+
+.hero-image {
+    flex: 1.2;
+    background: url('SkyVisionX7.jpg') no-repeat center center;
+    background-size: cover;
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* Expertise Section */
+.expertise { padding: 100px 20px; }
+.section-header { margin-bottom: 60px; }
+.section-header h2 { font-family: var(--font-heading); font-size: 2.5rem; text-transform: uppercase; }
+.separator { width: 60px; height: 4px; background-color: var(--accent-color); margin-top: 10px; }
+
+.expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+.card {
+    background: #fff;
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    transition: border-color 0.3s;
+}
+
+.card:hover { border-color: var(--accent-color); }
+
+.card-number {
+    font-size: 3rem; font-weight: 900; color: #f0f0f0;
+    position: absolute; top: 20px; right: 20px;
+}
+
+.card h3 { font-size: 1.5rem; margin-top: 20px; margin-bottom: 10px; }
+
+/* Showcase Section */
+.showcase { background: #000; color: #fff; display: flex; flex-direction: column; }
+.showcase-text { padding: 80px 20px; text-align: center; }
+.showcase-text h2 { font-family: var(--font-heading); font-size: 3rem; margin-bottom: 10px; }
+
+.gallery-container { display: flex; height: 50vh; }
+.gallery-item { flex: 1; transition: flex 0.5s ease; filter: grayscale(100%); background-size: cover; background-position: center; }
+.gallery-item:hover { flex: 2; filter: grayscale(0%); }
+
+/* Awards Section */
+.awards { background: var(--accent-color); padding: 40px 0; overflow: hidden; }
+.awards .container { display: flex; align-items: center; justify-content: space-between; }
+.award-label { font-weight: 900; writing-mode: vertical-rl; transform: rotate(180deg); margin-right: 20px; }
+.award-logos { display: flex; gap: 50px; flex: 1; justify-content: center; }
+.award { font-family: var(--font-heading); font-weight: bold; font-size: 1.5rem; color: #fff; }
+
+
+/* =========================================
+   5. PRODUCTS PAGE STYLES (products.html)
+   ========================================= */
+.page-header { padding: 80px 20px 40px 20px; }
+.page-header h1 {
+    font-family: var(--font-heading); font-size: 4rem; text-transform: uppercase;
+    margin-bottom: 40px; letter-spacing: -1px;
+}
+
+.filter-strip {
+    display: flex; gap: 30px; border-bottom: 1px solid #ddd; padding-bottom: 10px;
+}
+
+.filter-link {
+    background: none; border: none; font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 600; color: #999;
+    cursor: pointer; text-transform: uppercase; padding-bottom: 10px;
+    position: relative; transition: color 0.3s;
+}
+
+.filter-link:hover, .filter-link.active { color: #000; }
+.filter-link.active::after {
+    content: ''; position: absolute; bottom: -11px; left: 0;
+    width: 100%; height: 3px; background-color: var(--accent-color);
+}
+
+/* Flagship Section */
+.flagship-section { background-color: #fff; margin-bottom: 80px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.flagship-container { display: flex; max-width: 1400px; margin: 0 auto; min-height: 600px; }
+
+.flagship-info { flex: 1; padding: 80px; display: flex; flex-direction: column; justify-content: center; }
+.flagship-info .label { color: var(--accent-color); font-weight: bold; letter-spacing: 2px; margin-bottom: 10px; }
+.flagship-info h2 { font-family: var(--font-heading); font-size: 3.5rem; margin-bottom: 30px; line-height: 1; }
+
+.specs { display: flex; gap: 40px; margin-bottom: 30px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 20px 0; }
+.specs div { display: flex; flex-direction: column; font-weight: bold; font-size: 0.8rem; color: #999; }
+.specs div span { font-size: 1.5rem; color: #000; font-family: var(--font-heading); }
+
+.flagship-image { flex: 1.5; position: relative; background-color: #f0f0f0; }
+.img-wrap { width: 100%; height: 100%; background-size: cover; background-position: center; }
+
+/* Products Grid */
+.products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; padding-bottom: 100px; }
+
+.product-card { background-color: #fff; border: 1px solid #eee; transition: transform 0.3s; }
+.product-card:hover { transform: translateY(-5px); border-color: #ccc; }
+
+.card-image { height: 350px; background-color: #ddd; background-size: cover; background-position: center; }
+.card-details { padding: 30px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-header h3 { font-family: var(--font-heading); font-size: 1.5rem; }
+.price { font-weight: bold; font-size: 1.1rem; }
+.category { color: var(--accent-color); font-size: 0.8rem; text-transform: uppercase; font-weight: bold; margin-bottom: 15px; }
+.desc { color: #666; font-size: 0.9rem; margin-bottom: 25px; }
+
+.btn-text {
+    background: none; border: none; color: #000; font-weight: 700;
+    text-transform: uppercase; cursor: pointer; padding: 0;
+    border-bottom: 2px solid transparent; transition: border 0.3s;
+}
+.btn-text:hover { border-bottom: 2px solid var(--accent-color); }
+
+
+/* =========================================
+   6. FORUM PAGE STYLES (forum.html)
+   ========================================= */
+.forum-container { display: flex; max-width: 1400px; margin: 0 auto; min-height: 100vh; }
+
+/* Sidebar */
+.forum-sidebar {
+    width: 280px; background-color: #fff; border-right: 1px solid #eee;
+    padding: 40px 30px; position: sticky; top: 0; height: 100vh;
+}
+
+.sidebar-header { margin-bottom: 40px; }
+.sidebar-header h2 { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 5px; letter-spacing: -1px; }
+
+.channel-group h3, .trending-tags h3 {
+    font-size: 0.75rem; color: #999; font-weight: 700; margin-bottom: 20px; letter-spacing: 1px;
+}
+.channel-group ul { margin-bottom: 40px; }
+.channel-link {
+    padding: 10px 0; cursor: pointer; font-weight: 600; color: #444; transition: all 0.2s;
+}
+.channel-link:hover { color: #000; padding-left: 5px; }
+.channel-link.active { color: var(--accent-color); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tags span { background: #f0f0f0; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; color: #666; }
+
+/* Feed */
+.forum-feed { flex: 1; padding: 60px 80px; }
+
+.pin-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--accent-color); margin-bottom: 10px; }
+.pinned-card { background: #000; color: #fff; padding: 40px; position: relative; margin-bottom: 60px; overflow: hidden; }
+.pinned-card::after {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 60px; height: 60px; background: var(--accent-color); transform: rotate(45deg);
+}
+
+.list-header {
+    font-size: 2rem; font-family: var(--font-heading); font-weight: 700;
+    margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #000;
+}
+
+.discussion-card { background: #fff; border: 1px solid #ddd; margin-bottom: 20px; transition: all 0.2s; cursor: pointer; }
+.discussion-card:hover { border-color: var(--accent-color); box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+
+.card-body { padding: 30px; }
+.card-meta-top { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 15px; }
+.topic { color: var(--accent-color); font-weight: 700; text-transform: uppercase; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 20px; margin-top: 20px; }
+.user { display: flex; align-items: center; font-weight: 600; font-size: 0.9rem; }
+.avatar-circle {
+    width: 25px; height: 25px; background: var(--accent-color); color: #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; margin-right: 10px;
+}
+
+
+/* =========================================
+   7. STORE PAGE STYLES (store.html)
+   ========================================= */
+.store-hero {
+    display: flex; background-color: #fff; border-bottom: 1px solid #ddd;
+    overflow: hidden; min-height: 80vh;
+}
+
+.hero-text {
+    flex: 1; padding: 100px 60px; display: flex; flex-direction: column;
+    justify-content: center; border-right: 1px solid #eee;
+}
+
+.app-buttons { display: flex; gap: 20px; }
+.app-btn {
+    background: #000; color: #fff; border: none; padding: 10px 25px;
+    display: flex; align-items: center; gap: 15px; cursor: pointer;
+    transition: transform 0.2s; min-width: 180px;
+}
+.app-btn:hover { background: var(--accent-color); transform: translateY(-3px); }
+.btn-icon { font-size: 2rem; line-height: 1; }
+.btn-content { display: flex; flex-direction: column; align-items: flex-start; }
+.tiny { font-size: 0.65rem; text-transform: uppercase; }
+.bold { font-weight: 700; font-size: 1.1rem; }
+
+/* Phone Visual */
+.hero-visual { flex: 1; background-color: #f9f9f9; display: flex; align-items: center; justify-content: center; }
+.phone-frame {
+    width: 300px; height: 600px; background: #000; border-radius: 40px;
+    padding: 15px; border: 5px solid #333; box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+.phone-screen {
+    background: #fff; width: 100%; height: 100%; border-radius: 30px;
+    overflow: hidden; display: flex; flex-direction: column; padding: 30px 20px;
+}
+.screen-header { font-family: var(--font-heading); font-weight: 900; font-size: 1.5rem; border-bottom: 2px solid #000; margin-bottom: 30px; }
+.screen-card { background: #f0f0f0; height: 150px; width: 100%; margin-bottom: 20px; }
+.screen-card.short { height: 80px; }
+.screen-btn { margin-top: auto; background: var(--accent-color); color: #fff; text-align: center; padding: 15px; font-weight: bold; }
+
+/* Retailers */
+.retailers-section { padding: 100px 20px; }
+.retailer-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background-color: #ddd; border: 1px solid #ddd;
+}
+.retailer-card {
+    background: #fff; padding: 50px; display: flex; flex-direction: column;
+    align-items: flex-start; transition: background 0.3s;
+}
+.retailer-card:hover { background: #fafafa; }
+.retailer-card.highlight { background: #000; color: #fff; }
+.retailer-card.highlight .r-name { color: #fff; }
+.retailer-card.highlight .r-link { color: var(--accent-color); }
+
+.r-name { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900; margin-bottom: 5px; }
+.r-region { font-size: 0.9rem; color: #888; margin-bottom: 30px; text-transform: uppercase; font-weight: 600; }
+.r-link {
+    margin-top: auto; font-weight: 700; border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 2px; transition: all 0.2s;
+}
+.r-link:hover { background: var(--accent-color); color: #fff; padding: 5px 10px; border-color: transparent; }
+
+/* Locator */
+.locator-section { background: #000; color: #fff; padding: 80px 20px; text-align: center; }
+.search-wrap { display: flex; justify-content: center; max-width: 600px; margin: 0 auto; gap: 0; }
+.search-wrap input { flex: 1; padding: 20px; border: none; font-size: 1rem; outline: none; }
+.search-wrap button { padding: 20px 40px; background: var(--accent-color); border: none; color: #fff; font-weight: bold; cursor: pointer; font-size: 1rem; }
+
+
+/* =========================================
+   8. CONTACT PAGE STYLES (contact.html)
+   ========================================= */
+.contact-split { display: flex; min-height: calc(100vh - 81px); }
+
+.contact-context {
+    flex: 1; background-color: #000; color: #fff; padding: 80px 60px;
+    display: flex; flex-direction: column; justify-content: center; position: relative;
+}
+.contact-context::after {
+    content: ''; position: absolute; top: 0; right: 0; width: 5px; height: 100%; background: var(--accent-color);
+}
+.contact-context h1 {
+    font-family: var(--font-heading); font-size: 5rem; line-height: 0.9;
+    letter-spacing: -2px; margin-bottom: 40px;
+}
+.lead { color: #ccc; font-size: 1.1rem; line-height: 1.6; max-width: 450px; margin-bottom: 80px; }
+
+.info-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+.info-block h3 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 10px; }
+.info-block p { color: #999; line-height: 1.5; }
+
+/* Contact Form */
+.contact-form-area { flex: 1.2; background-color: #fff; padding: 80px; display: flex; align-items: center; }
+form { width: 100%; max-width: 600px; margin: 0 auto; }
+
+.form-row { margin-bottom: 40px; }
+.form-row.split { display: flex; gap: 30px; }
+.form-group { width: 100%; position: relative; }
+.form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: #000; margin-bottom: 10px; letter-spacing: 1px; }
+
+/* Inputs */
+input[type="text"], input[type="email"], textarea, select {
+    width: 100%; border: none; border-bottom: 1px solid #ccc;
+    background: transparent; padding: 10px 0; font-family: var(--font-body);
+    font-size: 1rem; color: #000; border-radius: 0; outline: none; transition: border-color 0.3s;
+}
+input:focus, textarea:focus, select:focus { border-bottom: 2px solid var(--accent-color); }
+.btn-submit {
+    background-color: #000; color: #fff; border: none; padding: 20px 40px;
+    font-size: 1rem; font-weight: 700; letter-spacing: 1px; cursor: pointer;
+    margin-top: 20px; width: 100%; transition: background 0.3s;
+}
+.btn-submit:hover { background-color: var(--accent-color); }
+
+.error-msg { color: var(--accent-color); font-size: 0.75rem; font-weight: bold; margin-top: 5px; display: none; }
+
+
+/* =========================================
+   9. GLOBAL RESPONSIVE QUERIES
+   ========================================= */
+@media screen and (max-width: 900px) {
+    /* Header */
+    .nav-links {
+        display: none; flex-direction: column; position: absolute;
+        top: 70px; left: 0; width: 100%; background: #fff; padding: 20px;
+        border-bottom: 1px solid #eee; text-align: center;
+    }
+    .nav-links.active { display: flex; }
+    .hamburger { display: flex; }
+
+    /* Home */
+    .hero { flex-direction: column; min-height: auto; }
+    .hero-image { height: 400px; clip-path: none; flex: none; }
+    .hero-content { padding: 60px 20px; }
+    .hero h1 { font-size: 3rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .gallery-container { flex-direction: column; height: 600px; }
+    
+    /* Products */
+    .flagship-container { flex-direction: column-reverse; }
+    .flagship-image { height: 400px; }
+    .flagship-info { padding: 40px 20px; }
+    .products { grid-template-columns: 1fr; }
+    
+    /* Forum */
+    .forum-container { flex-direction: column; }
+    .forum-sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #eee; }
+    .forum-feed { padding: 40px 20px; }
+    
+    /* Store */
+    .store-hero { flex-direction: column; }
+    .hero-text { border-right: none; border-bottom: 1px solid #eee; padding: 60px 20px; }
+    .hero-visual { padding: 60px 0; }
+    .retailer-grid { grid-template-columns: 1fr; }
+    
+    /* Contact */
+    .contact-split { flex-direction: column; }
+    .contact-context { padding: 60px 20px; }
+    .contact-context::after { width: 100%; height: 5px; top: auto; bottom: 0; }
+    .contact-form-area { padding: 60px 20px; }
+    .form-row.split { flex-direction: column; gap: 40px; }
+}

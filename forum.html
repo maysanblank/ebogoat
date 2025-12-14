@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCI - Community Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forum.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">JCI.</div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="forum.html" class="active">Forum</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburgerBtn">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="forum-container">
+        
+        <aside class="forum-sidebar">
+            <div class="sidebar-header">
+                <h2>COMMUNITY.</h2>
+                <p>Join the conversation.</p>
+            </div>
+
+            <div class="channel-group">
+                <h3>CHANNELS</h3>
+                <ul>
+                    <li class="channel-link active" onclick="filterPosts('all')"># Global Feed</li>
+                    <li class="channel-link" onclick="filterPosts('announcements')"># Announcements</li>
+                    <li class="channel-link" onclick="filterPosts('tips')"># Tips & Tricks</li>
+                    <li class="channel-link" onclick="filterPosts('showcase')"># Showcase</li>
+                    <li class="channel-link" onclick="filterPosts('support')"># Tech Support</li>
+                </ul>
+            </div>
+
+            <div class="trending-tags">
+                <h3>TRENDING</h3>
+                <div class="tags">
+                    <span>X7_Update</span>
+                    <span>Cinematography</span>
+                    <span>NightMode</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="forum-feed">
+            
+            <div class="pinned-section category-announcements">
+                <span class="pin-label">📍 PINNED BY STAFF</span>
+                <div class="pinned-card">
+                    <div class="pinned-content">
+                        <h2>Welcome to the new SkyVision Era</h2>
+                        <p>We are thrilled to announce the migration to our new platform. Read the guidelines before posting to ensure a safe flight for everyone.</p>
+                        <div class="meta">
+                            <span class="author">Mr. J (Admin)</span>
+                            <span class="date">Oct 28, 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="discussion-list">
+                <div class="list-header">LATEST DISCUSSIONS</div>
+
+                <div class="discussion-card category-tips">
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="topic"># Tips & Tricks</span>
+                            <span class="time">5 hours ago</span>
+                        </div>
+                        <h3>Best ISO settings for Night Shoots with X7?</h3>
+                        <p>I've been testing the low light capabilities of the new sensor. Here are my findings on keeping noise low while maintaining dynamic range...</p>
+                        <div class="card-footer">
+                            <div class="user">
+                                <span class="avatar-circle">D</span>
+                                <span>DroneMaster99</span>
+                                <span class="verified-tick">✓</span>
+                            </div>
+                            <div class="stats">
+                                <span>42 Replies</span>
+                                <span>3.2k Views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="discussion-card category-showcase">
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="topic"># Showcase</span>
+                            <span class="time">1 day ago</span>
+                        </div>
+                        <h3>Documentary footage from the Alps</h3>
+                        <p>Just returned from a 3-week shoot. The battery life on the X7 in cold weather is surprisingly good. Check out these raw stills.</p>
+                        <div class="card-footer">
+                            <div class="user">
+                                <span class="avatar-circle" style="background: #333;">S</span>
+                                <span>SarahFilms</span>
+                                <span class="verified-tick">✓</span>
+                            </div>
+                            <div class="stats">
+                                <span>128 Replies</span>
+                                <span>8.1k Views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="discussion-card category-support">
+                    <div class="card-body">
+                        <div class="card-meta-top">
+                            <span class="topic"># Tech Support</span>
+                            <span class="time">2 days ago</span>
+                        </div>
+                        <h3>Gimbal calibration stuck at 99%</h3>
+                        <p>Has anyone experienced the gimbal calibration hanging at the very end? I've tried restarting the drone multiple times.</p>
+                        <div class="card-footer">
+                            <div class="user">
+                                <span class="avatar-circle" style="background: #999;">M</span>
+                                <span>MikePilot</span>
+                            </div>
+                            <div class="stats">
+                                <span>15 Replies</span>
+                                <span>500 Views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">JCI.</div>
+            <p>&copy; 2025 JCI Technology.</p>
+            <div class="socials">
+                <a href="#">IG</a>
+                <a href="#">TW</a>
+                <a href="#">YT</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filterPosts(category) {
+            // Update Active Link
+            const links = document.querySelectorAll('.channel-link');
+            links.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Hide/Show Posts
+            const posts = document.querySelectorAll('.discussion-card, .pinned-section');
+            posts.forEach(post => {
+                if (category === 'all') {
+                    post.style.display = 'block';
+                } else {
+                    if (post.classList.contains('category-' + category)) {
+                        post.style.display = 'block';
+                    } else {
+                        post.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // Mobile Menu Logic
+        document.getElementById('hamburgerBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
